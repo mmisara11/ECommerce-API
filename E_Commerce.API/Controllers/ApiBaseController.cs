@@ -1,0 +1,61 @@
+﻿using E_Commerce.Application.Common;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+
+namespace E_Commerce.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ApiBaseController : ControllerBase
+    {
+        public static ActionResult<T> ToActionResult<T>(Result<T> result)
+        {
+            // Success
+            if (result.IsSuccess)
+            {
+                return new OkObjectResult(result.Data);
+            }
+            // Fail
+            else
+            {
+                return ToProblem(result.Errors);
+            }
+        }
+        public static ActionResult ToActionResult(Result result)
+        {
+            if (result.IsSuccess)
+                return new OkResult();
+            else
+                return ToProblem(result.Errors);
+        }
+
+        private static ObjectResult ToProblem(IReadOnlyList<Error> errors)
+        {
+
+            var firstError = errors[0];
+            var statusCode = firstError.errorType switch
+            {
+                ErrorType.NotFound => StatusCodes.Status404NotFound,
+                ErrorType.Validation => StatusCodes.Status400BadRequest,
+                ErrorType.Conflict => StatusCodes.Status409Conflict,
+                ErrorType.Forbidden => StatusCodes.Status403Forbidden,
+                ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
+                
+
+
+            };
+
+
+            var problem = new ProblemDetails()
+            {
+                Status = statusCode,
+                Title = firstError.code,
+                Detail = firstError.description,
+                Extensions = { ["errors"] = errors }
+            };
+
+            return new ObjectResult(problem){ StatusCode = statusCode };
+        }
+    }
+}
