@@ -14,7 +14,6 @@ namespace E_Commerce.Application.Specifications
     {
         // Get all
         public ProductWithTypeAndBrandSpec(ProductQueryParams queryParams)
-            //: base(p=>(BrandId == null || p.BrandId == BrandId) && (TypeId == null || p.TypeId == TypeId))
             : base(p=>(!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId.Value)
             && (!queryParams.TypeId.HasValue || p.TypeId == queryParams.TypeId.Value)
             && (string.IsNullOrEmpty(queryParams.SearchValue) || p.Name.ToLower().Contains(queryParams.SearchValue.ToLower())))

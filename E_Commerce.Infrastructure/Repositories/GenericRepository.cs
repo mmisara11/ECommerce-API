@@ -46,5 +46,10 @@ namespace E_Commerce.Infrastructure.Repositories
 
             return await query.FirstOrDefaultAsync(ct);
         }
+
+        public Task<int> CountAsync(ISpecifications<TEntity, TKey> spec, CancellationToken ct = default)
+        {
+            return SpecificationEvaluator.CreateQuery(_set, spec).CountAsync(ct);
+        }
     }
 }
