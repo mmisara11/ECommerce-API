@@ -41,7 +41,8 @@ namespace E_Commerce.API.Controllers
                 ErrorType.Conflict => StatusCodes.Status409Conflict,
                 ErrorType.Forbidden => StatusCodes.Status403Forbidden,
                 ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
-                
+                ErrorType.Failure => StatusCodes.Status500InternalServerError,
+
 
 
             };
